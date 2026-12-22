@@ -518,6 +518,10 @@ unsafe fn memchr_raw(
     {
         crate::arch::wasm32::memchr::memchr_raw(needle, start, end)
     }
+    #[cfg(target_arch = "riscv64")]
+    {
+        crate::arch::riscv64::memchr::memchr_raw(needle, start, end)
+    }
     #[cfg(target_arch = "aarch64")]
     {
         crate::arch::aarch64::memchr::memchr_raw(needle, start, end)
@@ -525,7 +529,8 @@ unsafe fn memchr_raw(
     #[cfg(not(any(
         target_arch = "x86_64",
         all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "riscv64"
     )))]
     {
         crate::arch::all::memchr::One::new(needle).find_raw(start, end)
@@ -551,6 +556,10 @@ unsafe fn memrchr_raw(
     {
         crate::arch::wasm32::memchr::memrchr_raw(needle, start, end)
     }
+    #[cfg(target_arch = "riscv64")]
+    {
+        crate::arch::riscv64::memchr::memrchr_raw(needle, start, end)
+    }
     #[cfg(target_arch = "aarch64")]
     {
         crate::arch::aarch64::memchr::memrchr_raw(needle, start, end)
@@ -558,7 +567,8 @@ unsafe fn memrchr_raw(
     #[cfg(not(any(
         target_arch = "x86_64",
         all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "riscv64"
     )))]
     {
         crate::arch::all::memchr::One::new(needle).rfind_raw(start, end)
@@ -585,6 +595,10 @@ unsafe fn memchr2_raw(
     {
         crate::arch::wasm32::memchr::memchr2_raw(needle1, needle2, start, end)
     }
+    #[cfg(target_arch = "riscv64")]
+    {
+        crate::arch::riscv64::memchr::memchr2_raw(needle1, needle2, start, end)
+    }
     #[cfg(target_arch = "aarch64")]
     {
         crate::arch::aarch64::memchr::memchr2_raw(needle1, needle2, start, end)
@@ -592,7 +606,8 @@ unsafe fn memchr2_raw(
     #[cfg(not(any(
         target_arch = "x86_64",
         all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "riscv64"
     )))]
     {
         crate::arch::all::memchr::Two::new(needle1, needle2)
@@ -620,6 +635,12 @@ unsafe fn memrchr2_raw(
     {
         crate::arch::wasm32::memchr::memrchr2_raw(needle1, needle2, start, end)
     }
+    #[cfg(target_arch = "riscv64")]
+    {
+        crate::arch::riscv64::memchr::memrchr2_raw(
+            needle1, needle2, start, end,
+        )
+    }
     #[cfg(target_arch = "aarch64")]
     {
         crate::arch::aarch64::memchr::memrchr2_raw(
@@ -629,7 +650,8 @@ unsafe fn memrchr2_raw(
     #[cfg(not(any(
         target_arch = "x86_64",
         all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "riscv64"
     )))]
     {
         crate::arch::all::memchr::Two::new(needle1, needle2)
@@ -662,6 +684,12 @@ unsafe fn memchr3_raw(
             needle1, needle2, needle3, start, end,
         )
     }
+    #[cfg(target_arch = "riscv64")]
+    {
+        crate::arch::riscv64::memchr::memchr3_raw(
+            needle1, needle2, needle3, start, end,
+        )
+    }
     #[cfg(target_arch = "aarch64")]
     {
         crate::arch::aarch64::memchr::memchr3_raw(
@@ -671,7 +699,8 @@ unsafe fn memchr3_raw(
     #[cfg(not(any(
         target_arch = "x86_64",
         all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "riscv64"
     )))]
     {
         crate::arch::all::memchr::Three::new(needle1, needle2, needle3)
@@ -704,6 +733,12 @@ unsafe fn memrchr3_raw(
             needle1, needle2, needle3, start, end,
         )
     }
+    #[cfg(target_arch = "riscv64")]
+    {
+        crate::arch::riscv64::memchr::memrchr3_raw(
+            needle1, needle2, needle3, start, end,
+        )
+    }
     #[cfg(target_arch = "aarch64")]
     {
         crate::arch::aarch64::memchr::memrchr3_raw(
@@ -713,7 +748,8 @@ unsafe fn memrchr3_raw(
     #[cfg(not(any(
         target_arch = "x86_64",
         all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "riscv64"
     )))]
     {
         crate::arch::all::memchr::Three::new(needle1, needle2, needle3)
@@ -736,6 +772,10 @@ unsafe fn count_raw(needle: u8, start: *const u8, end: *const u8) -> usize {
     {
         crate::arch::wasm32::memchr::count_raw(needle, start, end)
     }
+    #[cfg(target_arch = "riscv64")]
+    {
+        crate::arch::riscv64::memchr::count_raw(needle, start, end)
+    }
     #[cfg(target_arch = "aarch64")]
     {
         crate::arch::aarch64::memchr::count_raw(needle, start, end)
@@ -743,7 +783,8 @@ unsafe fn count_raw(needle: u8, start: *const u8, end: *const u8) -> usize {
     #[cfg(not(any(
         target_arch = "x86_64",
         all(target_arch = "wasm32", target_feature = "simd128"),
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "riscv64"
     )))]
     {
         crate::arch::all::memchr::One::new(needle).count_raw(start, end)
