@@ -3,7 +3,7 @@ Generic crate-internal routines for the `memchr` family of functions.
 */
 
 // What follows is a vector algorithm generic over the specific vector
-// type to detect the position of one, two or three needles in a haystack.
+// type to detect the position of up to four needles in a haystack.
 // From what I know, this is a "classic" algorithm, although I don't
 // believe it has been published in any peer reviewed journal. I believe
 // it can be found in places like glibc and Go's standard library. It
@@ -978,6 +978,47 @@ impl<V: Vector> Three<V> {
             None
         }
     }
+}
+
+/// Find the first occurrence of any of four bytes.
+///
+/// # Safety
+///
+/// The caller must ensure that the current CPU supports the instructions
+/// used by the vector type.
+#[inline(always)]
+pub(crate) unsafe fn find4<V: Vector>(
+    needles: [u8; 4],
+    haystack: &[u8],
+) -> Option<usize> {
+    if haystack.len() < V::BYTES {
+        return crate::arch::all::memchr::find4(needles, haystack);
+    }
+    let [a, b, c, d] = needles.map(|n| V::splat(n));
+    let matches = |chunk: V| {
+        let ab = chunk.cmpeq(a).or(chunk.cmpeq(b));
+        let cd = chunk.cmpeq(c).or(chunk.cmpeq(d));
+        ab.or(cd)
+    };
+    let mut i = 0;
+    let last = haystack.len() - V::BYTES;
+    while i < last {
+        // SAFETY: At least one full vector remains at i.
+        let mask =
+            matches(V::load_unaligned(haystack.as_ptr().add(i))).movemask();
+        if mask.has_non_zero() {
+            return Some(i + mask.first_offset());
+        }
+        i += V::BYTES;
+    }
+    // SAFETY: This load ends exactly at the end of the haystack. Any
+    // overlap with the previous vector has already been ruled out.
+    let mask =
+        matches(V::load_unaligned(haystack.as_ptr().add(last))).movemask();
+    if mask.has_non_zero() {
+        return Some(last + mask.first_offset());
+    }
+    None
 }
 
 /// An iterator over all occurrences of a set of bytes in a haystack.

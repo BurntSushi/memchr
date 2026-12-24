@@ -30,7 +30,7 @@ const SEEDS: &'static [Seed] = &[
         needles: &[b'a'],
         positions: &[32],
     },
-    // two needles (applied to memchr2 + memchr3)
+    // two needles (applied to memchr2 through memchr4)
     Seed { haystack: "az", needles: &[b'a', b'z'], positions: &[0, 1] },
     Seed { haystack: "az", needles: &[b'a', b'z'], positions: &[0, 1] },
     Seed { haystack: "az", needles: &[b'x', b'y'], positions: &[] },
@@ -38,7 +38,7 @@ const SEEDS: &'static [Seed] = &[
     Seed { haystack: "az", needles: &[b'x', b'z'], positions: &[1] },
     Seed { haystack: "yyyyaz", needles: &[b'a', b'z'], positions: &[4, 5] },
     Seed { haystack: "yyyyaz", needles: &[b'z', b'a'], positions: &[4, 5] },
-    // three needles (applied to memchr3)
+    // three needles (applied to memchr3 and memchr4)
     Seed {
         haystack: "xyz",
         needles: &[b'x', b'y', b'z'],
@@ -52,6 +52,11 @@ const SEEDS: &'static [Seed] = &[
     Seed { haystack: "zxy", needles: &[b'x', b'a', b'z'], positions: &[0, 1] },
     Seed { haystack: "zxy", needles: &[b't', b'a', b'z'], positions: &[0] },
     Seed { haystack: "yxz", needles: &[b't', b'a', b'z'], positions: &[2] },
+    // four needles
+    Seed { haystack: "dcba", needles: b"abcd", positions: &[0, 1, 2, 3] },
+    Seed { haystack: "xxd", needles: b"abcd", positions: &[2] },
+    Seed { haystack: "xyz", needles: b"abcd", positions: &[] },
+    Seed { haystack: "zzb", needles: b"aaab", positions: &[2] },
 ];
 
 /// Runs a host of substring search tests.
@@ -68,11 +73,11 @@ impl Runner {
     /// Create a new test runner for forward and reverse byte search
     /// implementations.
     ///
-    /// The `needle_len` given must be at most `3` and at least `1`. It
+    /// The `needle_len` given must be at most `4` and at least `1`. It
     /// corresponds to the number of needle bytes to search for.
     pub(crate) fn new(needle_len: usize) -> Runner {
         assert!(needle_len >= 1, "needle_len must be at least 1");
-        assert!(needle_len <= 3, "needle_len must be at most 3");
+        assert!(needle_len <= 4, "needle_len must be at most 4");
         Runner { needle_len }
     }
 

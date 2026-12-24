@@ -107,6 +107,21 @@ impl Benchmark {
         Ok((self.needles[0][0], self.needles[1][0], self.needles[2][0]))
     }
 
+    /// Return the four single-byte needles for this benchmark.
+    pub fn four_needle_bytes(&self) -> anyhow::Result<[u8; 4]> {
+        anyhow::ensure!(
+            self.needles.len() == 4,
+            "expected four needles, got {}",
+            self.needles.len(),
+        );
+        let mut bytes = [0; 4];
+        for (byte, needle) in bytes.iter_mut().zip(&self.needles) {
+            anyhow::ensure!(needle.len() == 1, "expected a single byte");
+            *byte = needle[0];
+        }
+        Ok(bytes)
+    }
+
     fn read(mut raw: &[u8]) -> anyhow::Result<Benchmark> {
         let mut config = Benchmark::default();
         while !raw.is_empty() {

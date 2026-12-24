@@ -315,6 +315,27 @@ pub(crate) unsafe fn memrchr3_raw(
     )
 }
 
+#[cfg(target_feature = "sse2")]
+#[inline]
+pub(crate) fn memchr4(needles: [u8; 4], haystack: &[u8]) -> Option<usize> {
+    use core::arch::x86_64::{__m128i, __m256i};
+
+    use crate::arch::{generic::memchr::find4, x86_64::avx2};
+
+    #[target_feature(enable = "avx2")]
+    unsafe fn find_avx2(ns: [u8; 4], haystack: &[u8]) -> Option<usize> {
+        find4::<__m256i>(ns, haystack)
+    }
+
+    if haystack.len() >= 32 && avx2::memchr::Three::is_available() {
+        // SAFETY: We just checked that AVX2 is available.
+        unsafe { find_avx2(needles, haystack) }
+    } else {
+        // SAFETY: SSE2 is enabled at compile time.
+        unsafe { find4::<__m128i>(needles, haystack) }
+    }
+}
+
 /// Count all matching bytes, but using raw pointers to represent the haystack.
 ///
 /// # Safety

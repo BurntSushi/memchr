@@ -35,6 +35,26 @@ fn main() -> anyhow::Result<()> {
         ("memchr3", "count-bytes") => memchr3_count(&b)?,
         ("memchr3-fallback", "count-bytes") => memchr3_fallback_count(&b)?,
         ("memchr3-naive", "count-bytes") => memchr3_naive_count(&b)?,
+        ("memchr4", "count-bytes") => {
+            let [n1, n2, n3, n4] = b.four_needle_bytes()?;
+            memchr4_count(&b, |h| memchr::memchr4(n1, n2, n3, n4, h))?
+        }
+        ("memchr4-naive", "count-bytes") => {
+            let [n1, n2, n3, n4] = b.four_needle_bytes()?;
+            memchr4_count(&b, |h| {
+                h.iter()
+                    .position(|&x| x == n1 || x == n2 || x == n3 || x == n4)
+            })?
+        }
+        ("memchr4-table", "count-bytes") => {
+            let mut table = [false; 256];
+            for byte in b.four_needle_bytes()? {
+                table[usize::from(byte)] = true;
+            }
+            memchr4_count(&b, |h| {
+                h.iter().position(|&x| table[usize::from(x)])
+            })?
+        }
         ("memrchr", "count-bytes") => memrchr_count(&b)?,
         ("memrchr2", "count-bytes") => memrchr2_count(&b)?,
         ("memrchr3", "count-bytes") => memrchr3_count(&b)?,
@@ -147,6 +167,21 @@ fn memchr3_naive_count(b: &Benchmark) -> anyhow::Result<Vec<Sample>> {
         Ok(shared::count_memchr3(haystack, n1, n2, n3, |h, n1, n2, n3| {
             h.iter().position(|&b| b == n1 || b == n2 || b == n3)
         }))
+    })
+}
+
+fn memchr4_count(
+    b: &Benchmark,
+    find: impl Fn(&[u8]) -> Option<usize>,
+) -> anyhow::Result<Vec<Sample>> {
+    shared::run(b, || {
+        let mut haystack = b.haystack.as_slice();
+        let mut count = 0;
+        while let Some(i) = find(haystack) {
+            count += 1;
+            haystack = &haystack[i + 1..];
+        }
+        Ok(count)
     })
 }
 

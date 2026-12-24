@@ -208,6 +208,54 @@ pub fn memrchr3(
     }
 }
 
+/// Search for the first occurrence of any of four bytes in a slice.
+///
+/// This returns the smallest index at which any needle occurs, or `None`
+/// if none of the needles occur. The needles need not be distinct.
+///
+/// # Example
+///
+/// ```
+/// use memchr::memchr4;
+///
+/// let haystack = b"foo}bar;";
+/// assert_eq!(memchr4(b'\n', b';', b'{', b'}', haystack), Some(3));
+/// ```
+#[inline]
+pub fn memchr4(
+    needle1: u8,
+    needle2: u8,
+    needle3: u8,
+    needle4: u8,
+    haystack: &[u8],
+) -> Option<usize> {
+    let needles = [needle1, needle2, needle3, needle4];
+    #[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
+    {
+        crate::arch::x86_64::memchr::memchr4(needles, haystack)
+    }
+    #[cfg(all(target_arch = "aarch64", target_feature = "neon"))]
+    {
+        use core::arch::aarch64::uint8x16_t;
+        // SAFETY: NEON is enabled at compile time.
+        unsafe { generic::find4::<uint8x16_t>(needles, haystack) }
+    }
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    {
+        use core::arch::wasm32::v128;
+        // SAFETY: SIMD128 is enabled at compile time.
+        unsafe { generic::find4::<v128>(needles, haystack) }
+    }
+    #[cfg(not(any(
+        all(target_arch = "x86_64", target_feature = "sse2"),
+        all(target_arch = "aarch64", target_feature = "neon"),
+        all(target_arch = "wasm32", target_feature = "simd128"),
+    )))]
+    {
+        crate::arch::all::memchr::find4(needles, haystack)
+    }
+}
+
 /// Returns an iterator over all occurrences of the needle in a haystack.
 ///
 /// The iterator returned implements `DoubleEndedIterator`. This means it
@@ -883,6 +931,31 @@ mod tests {
                 Some(memrchr3(n1, n2, n3, haystack))
             },
         )
+    }
+
+    #[test]
+    fn forward4_oneshot() {
+        crate::tests::memchr::Runner::new(4).forward_oneshot(
+            |haystack, needles| {
+                // Repeating the last needle lets us run the shorter seeds too.
+                let mut ns = [*needles.last()?; 4];
+                ns[..needles.len()].copy_from_slice(needles);
+                let [a, b, c, d] = ns;
+                Some(memchr4(a, b, c, d, haystack))
+            },
+        )
+    }
+
+    #[cfg(not(miri))]
+    quickcheck::quickcheck! {
+        fn qc_memchr4_matches_naive(
+            a: u8, b: u8, c: u8, d: u8, haystack: alloc::vec::Vec<u8>
+        ) -> bool {
+            let needles = [a, b, c, d];
+            let expected = haystack.iter().position(|x| needles.contains(x));
+            memchr4(a, b, c, d, &haystack) == expected
+                && crate::arch::all::memchr::find4(needles, &haystack) == expected
+        }
     }
 
     // Prior to memchr 2.6, the memchr iterators both implemented Send and
