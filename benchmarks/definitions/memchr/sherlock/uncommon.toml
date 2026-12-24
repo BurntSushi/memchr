@@ -56,6 +56,18 @@ engines = [
 
 [[bench]]
 model = "count-bytes"
+name = "huge4"
+regex = ['b', 'p', '.', 'g']
+haystack = { path = "sherlock/huge.txt" }
+count = 27_571
+engines = [
+  "rust/memchr/memchr4",
+  "rust/memchr/memchr4/naive",
+  "rust/memchr/memchr4/table",
+]
+
+[[bench]]
+model = "count-bytes"
 name = "small1"
 regex = 'b'
 haystack = { path = "sherlock/small.txt" }
@@ -112,6 +124,18 @@ engines = [
 
 [[bench]]
 model = "count-bytes"
+name = "small4"
+regex = ['b', 'p', '.', 'g']
+haystack = { path = "sherlock/small.txt" }
+count = 38
+engines = [
+  "rust/memchr/memchr4",
+  "rust/memchr/memchr4/naive",
+  "rust/memchr/memchr4/table",
+]
+
+[[bench]]
+model = "count-bytes"
 name = "tiny1"
 regex = 'l'
 haystack = { path = "sherlock/tiny.txt" }
@@ -164,4 +188,16 @@ engines = [
   "rust/memchr/memrchr3",
   "rust/memchrold/memchr3",
   "rust/memchrold/memrchr3",
+]
+
+[[bench]]
+model = "count-bytes"
+name = "tiny4"
+regex = ['l', 's', 'e', 'w']
+haystack = { path = "sherlock/tiny.txt" }
+count = 18
+engines = [
+  "rust/memchr/memchr4",
+  "rust/memchr/memchr4/naive",
+  "rust/memchr/memchr4/table",
 ]
