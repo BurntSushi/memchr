@@ -15,8 +15,8 @@ Dual-licensed under MIT or the [UNLICENSE](https://unlicense.org/).
 
 ### Overview
 
-* The top-level module provides routines for searching for 1, 2 or 3 bytes
-  in the forward or reverse direction. When searching for more than one byte,
+* The top-level module supports forward searches for up to four bytes and
+  reverse searches for up to three. When searching for more than one byte,
   positions are considered a match if the byte at that position matches any
   of the bytes.
 * The `memmem` sub-module provides forward and reverse substring search

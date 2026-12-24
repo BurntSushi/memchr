@@ -867,6 +867,27 @@ impl<'a, 'h> DoubleEndedIterator for ThreeIter<'a, 'h> {
     }
 }
 
+/// Find the first of four bytes, one machine word at a time.
+#[inline]
+pub(crate) fn find4(needles: [u8; 4], haystack: &[u8]) -> Option<usize> {
+    let [a, b, c, d] = needles.map(splat);
+    let mut i = 0;
+    for chunk in haystack.chunks_exact(USIZE_BYTES) {
+        let word = usize::from_le_bytes(chunk.try_into().unwrap());
+        let mask = zero_byte_mask(word ^ a)
+            | zero_byte_mask(word ^ b)
+            | zero_byte_mask(word ^ c)
+            | zero_byte_mask(word ^ d);
+        if mask != 0 {
+            // A borrow can mark bytes after a zero byte. Since the first
+            // byte is least significant, the first marked byte is exact.
+            return Some(i + mask.trailing_zeros() as usize / 8);
+        }
+        i += USIZE_BYTES;
+    }
+    haystack[i..].iter().position(|b| needles.contains(b)).map(|j| i + j)
+}
+
 /// Return `true` if `x` contains any zero byte.
 ///
 /// That is, this routine treats `x` as a register of 8-bit lanes and returns
@@ -875,13 +896,18 @@ impl<'a, 'h> DoubleEndedIterator for ThreeIter<'a, 'h> {
 /// From "Matters Computational" by J. Arndt.
 #[inline(always)]
 fn has_zero_byte(x: usize) -> bool {
+    zero_byte_mask(x) != 0
+}
+
+#[inline(always)]
+fn zero_byte_mask(x: usize) -> usize {
     // "The idea is to subtract one from each of the bytes and then look for
     // bytes where the borrow propagated all the way to the most significant
     // bit."
     const LO: usize = splat(0x01);
     const HI: usize = splat(0x80);
 
-    (x.wrapping_sub(LO) & !x & HI) != 0
+    x.wrapping_sub(LO) & !x & HI
 }
 
 /// Repeat the given byte into a word size number. That is, every 8 bits
