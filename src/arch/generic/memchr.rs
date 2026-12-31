@@ -129,8 +129,8 @@ impl<V: Vector> One<V> {
     /// * It must be the case that `start < end` and that the distance between
     /// them is at least equal to `V::BYTES`. That is, it must always be valid
     /// to do at least an unaligned load of `V` at `start`.
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -240,8 +240,8 @@ impl<V: Vector> One<V> {
     /// * It must be the case that `start < end` and that the distance between
     /// them is at least equal to `V::BYTES`. That is, it must always be valid
     /// to do at least an unaligned load of `V` at `start`.
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -335,8 +335,8 @@ impl<V: Vector> One<V> {
     /// * It must be the case that `start < end` and that the distance between
     /// them is at least equal to `V::BYTES`. That is, it must always be valid
     /// to do at least an unaligned load of `V` at `start`.
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -479,8 +479,8 @@ impl<V: Vector> Two<V> {
     /// * It must be the case that `start < end` and that the distance between
     /// them is at least equal to `V::BYTES`. That is, it must always be valid
     /// to do at least an unaligned load of `V` at `start`.
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -578,8 +578,8 @@ impl<V: Vector> Two<V> {
     /// * It must be the case that `start < end` and that the distance between
     /// them is at least equal to `V::BYTES`. That is, it must always be valid
     /// to do at least an unaligned load of `V` at `start`.
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -751,8 +751,8 @@ impl<V: Vector> Three<V> {
     /// * It must be the case that `start < end` and that the distance between
     /// them is at least equal to `V::BYTES`. That is, it must always be valid
     /// to do at least an unaligned load of `V` at `start`.
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -860,8 +860,8 @@ impl<V: Vector> Three<V> {
     /// * It must be the case that `start < end` and that the distance between
     /// them is at least equal to `V::BYTES`. That is, it must always be valid
     /// to do at least an unaligned load of `V` at `start`.
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.

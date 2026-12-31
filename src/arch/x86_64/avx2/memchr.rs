@@ -162,8 +162,8 @@ impl One {
     ///
     /// # Safety
     ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -228,8 +228,8 @@ impl One {
     ///
     /// # Safety
     ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -282,8 +282,8 @@ impl One {
     ///
     /// # Safety
     ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -637,8 +637,8 @@ impl Two {
     ///
     /// # Safety
     ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -703,8 +703,8 @@ impl Two {
     ///
     /// # Safety
     ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -1020,8 +1020,8 @@ impl Three {
     ///
     /// # Safety
     ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.
@@ -1088,8 +1088,8 @@ impl Three {
     ///
     /// # Safety
     ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
+    /// * The memory range from `start` to `end` must be valid for reads.
+    /// * The memory range from `start` to `end` must be initialized.
     /// * Both `start` and `end` must point to the same allocated object and
     /// must either be in bounds or at most one byte past the end of the
     /// allocated object.

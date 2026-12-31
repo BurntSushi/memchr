@@ -93,7 +93,8 @@ pub fn is_equal(x: &[u8], y: &[u8]) -> bool {
 /// # Safety
 ///
 /// * Both `x` and `y` must be valid for reads of up to `n` bytes.
-/// * Both `x` and `y` must point to an initialized value.
+/// * The memory ranges from `x` to `x+n` and from `y` to `y+n` must be
+/// initialized.
 /// * Both `x` and `y` must each point to an allocated object and
 /// must either be in bounds or at most one byte past the end of the
 /// allocated object. `x` and `y` do not need to point to the same allocated
