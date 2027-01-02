@@ -524,20 +524,16 @@ impl<V: Vector> Two<V> {
 
                 let a = V::load_aligned(cur);
                 let b = V::load_aligned(cur.add(V::BYTES));
-                let eqa1 = self.v1.cmpeq(a);
-                let eqb1 = self.v1.cmpeq(b);
-                let eqa2 = self.v2.cmpeq(a);
-                let eqb2 = self.v2.cmpeq(b);
-                let or1 = eqa1.or(eqb1);
-                let or2 = eqa2.or(eqb2);
-                let or3 = or1.or(or2);
-                if or3.movemask_will_have_non_zero() {
-                    let mask = eqa1.movemask().or(eqa2.movemask());
+                let eqa = self.v1.cmpeq(a).or(self.v2.cmpeq(a));
+                let eqb = self.v1.cmpeq(b).or(self.v2.cmpeq(b));
+                let or = eqa.or(eqb);
+                if or.movemask_will_have_non_zero() {
+                    let mask = eqa.movemask();
                     if mask.has_non_zero() {
                         return Some(cur.add(topos(mask)));
                     }
 
-                    let mask = eqb1.movemask().or(eqb2.movemask());
+                    let mask = eqb.movemask();
                     debug_assert!(mask.has_non_zero());
                     return Some(cur.add(V::BYTES).add(topos(mask)));
                 }
@@ -621,20 +617,16 @@ impl<V: Vector> Two<V> {
                 cur = cur.sub(Self::LOOP_SIZE);
                 let a = V::load_aligned(cur);
                 let b = V::load_aligned(cur.add(V::BYTES));
-                let eqa1 = self.v1.cmpeq(a);
-                let eqb1 = self.v1.cmpeq(b);
-                let eqa2 = self.v2.cmpeq(a);
-                let eqb2 = self.v2.cmpeq(b);
-                let or1 = eqa1.or(eqb1);
-                let or2 = eqa2.or(eqb2);
-                let or3 = or1.or(or2);
-                if or3.movemask_will_have_non_zero() {
-                    let mask = eqb1.movemask().or(eqb2.movemask());
+                let eqa = self.v1.cmpeq(a).or(self.v2.cmpeq(a));
+                let eqb = self.v1.cmpeq(b).or(self.v2.cmpeq(b));
+                let or = eqa.or(eqb);
+                if or.movemask_will_have_non_zero() {
+                    let mask = eqb.movemask();
                     if mask.has_non_zero() {
                         return Some(cur.add(V::BYTES).add(topos(mask)));
                     }
 
-                    let mask = eqa1.movemask().or(eqa2.movemask());
+                    let mask = eqa.movemask();
                     debug_assert!(mask.has_non_zero());
                     return Some(cur.add(topos(mask)));
                 }
@@ -796,30 +788,18 @@ impl<V: Vector> Three<V> {
 
                 let a = V::load_aligned(cur);
                 let b = V::load_aligned(cur.add(V::BYTES));
-                let eqa1 = self.v1.cmpeq(a);
-                let eqb1 = self.v1.cmpeq(b);
-                let eqa2 = self.v2.cmpeq(a);
-                let eqb2 = self.v2.cmpeq(b);
-                let eqa3 = self.v3.cmpeq(a);
-                let eqb3 = self.v3.cmpeq(b);
-                let or1 = eqa1.or(eqb1);
-                let or2 = eqa2.or(eqb2);
-                let or3 = eqa3.or(eqb3);
-                let or4 = or1.or(or2);
-                let or5 = or3.or(or4);
-                if or5.movemask_will_have_non_zero() {
-                    let mask = eqa1
-                        .movemask()
-                        .or(eqa2.movemask())
-                        .or(eqa3.movemask());
+                let eqa =
+                    self.v1.cmpeq(a).or(self.v2.cmpeq(a)).or(self.v3.cmpeq(a));
+                let eqb =
+                    self.v1.cmpeq(b).or(self.v2.cmpeq(b)).or(self.v3.cmpeq(b));
+                let or = eqa.or(eqb);
+                if or.movemask_will_have_non_zero() {
+                    let mask = eqa.movemask();
                     if mask.has_non_zero() {
                         return Some(cur.add(topos(mask)));
                     }
 
-                    let mask = eqb1
-                        .movemask()
-                        .or(eqb2.movemask())
-                        .or(eqb3.movemask());
+                    let mask = eqb.movemask();
                     debug_assert!(mask.has_non_zero());
                     return Some(cur.add(V::BYTES).add(topos(mask)));
                 }
@@ -903,30 +883,18 @@ impl<V: Vector> Three<V> {
                 cur = cur.sub(Self::LOOP_SIZE);
                 let a = V::load_aligned(cur);
                 let b = V::load_aligned(cur.add(V::BYTES));
-                let eqa1 = self.v1.cmpeq(a);
-                let eqb1 = self.v1.cmpeq(b);
-                let eqa2 = self.v2.cmpeq(a);
-                let eqb2 = self.v2.cmpeq(b);
-                let eqa3 = self.v3.cmpeq(a);
-                let eqb3 = self.v3.cmpeq(b);
-                let or1 = eqa1.or(eqb1);
-                let or2 = eqa2.or(eqb2);
-                let or3 = eqa3.or(eqb3);
-                let or4 = or1.or(or2);
-                let or5 = or3.or(or4);
-                if or5.movemask_will_have_non_zero() {
-                    let mask = eqb1
-                        .movemask()
-                        .or(eqb2.movemask())
-                        .or(eqb3.movemask());
+                let eqa =
+                    self.v1.cmpeq(a).or(self.v2.cmpeq(a)).or(self.v3.cmpeq(a));
+                let eqb =
+                    self.v1.cmpeq(b).or(self.v2.cmpeq(b)).or(self.v3.cmpeq(b));
+                let or = eqa.or(eqb);
+                if or.movemask_will_have_non_zero() {
+                    let mask = eqb.movemask();
                     if mask.has_non_zero() {
                         return Some(cur.add(V::BYTES).add(topos(mask)));
                     }
 
-                    let mask = eqa1
-                        .movemask()
-                        .or(eqa2.movemask())
-                        .or(eqa3.movemask());
+                    let mask = eqa.movemask();
                     debug_assert!(mask.has_non_zero());
                     return Some(cur.add(topos(mask)));
                 }
